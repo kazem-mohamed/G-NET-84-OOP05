@@ -12,6 +12,14 @@ public abstract class Shipment
     private static int _totalShipmentsCreated;
     #endregion
 
+    #region Question 5 - Static Constructor
+    static Shipment()
+    {
+        _totalShipmentsCreated = 0;
+        Console.WriteLine("Shipment System Initialized");
+    }
+    #endregion
+
     protected Shipment(
         string trackingCode,
         string description,
