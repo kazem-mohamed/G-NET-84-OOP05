@@ -1,0 +1,88 @@
+namespace SmartDeliveryManagementSystem.Models;
+
+public abstract class Shipment
+{
+    private string _trackingCode;
+    private string _description;
+    private decimal _weight;
+    private decimal _deliveryFee;
+    private DeliveryAddress _destination;
+
+    protected Shipment(
+        string trackingCode,
+        string description,
+        decimal weight,
+        decimal deliveryFee,
+        DeliveryAddress destination)
+    {
+        _trackingCode = RequireText(trackingCode, nameof(trackingCode));
+        _description = RequireText(description, nameof(description));
+        _weight = RequirePositive(weight, nameof(weight));
+        _deliveryFee = RequireNonNegative(deliveryFee, nameof(deliveryFee));
+        _destination = destination ?? throw new ArgumentNullException(nameof(destination));
+    }
+
+    public string TrackingCode
+    {
+        get => _trackingCode;
+        private set => _trackingCode = RequireText(value, nameof(value));
+    }
+
+    public string Description
+    {
+        get => _description;
+        private set => _description = RequireText(value, nameof(value));
+    }
+
+    public decimal Weight
+    {
+        get => _weight;
+        private set => _weight = RequirePositive(value, nameof(value));
+    }
+
+    public decimal DeliveryFee
+    {
+        get => _deliveryFee;
+        private set => _deliveryFee = RequireNonNegative(value, nameof(value));
+    }
+
+    public DeliveryAddress Destination
+    {
+        get => _destination;
+        private set => _destination = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    public abstract decimal EstimatedCost { get; }
+
+    public abstract void PrintShipment();
+
+    private static string RequireText(string value, string parameterName)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            throw new ArgumentException("A value is required.", parameterName);
+        }
+
+        return value.Trim();
+    }
+
+    private static decimal RequirePositive(decimal value, string parameterName)
+    {
+        if (value <= 0)
+        {
+            throw new ArgumentOutOfRangeException(parameterName, "The value must be greater than zero.");
+        }
+
+        return value;
+    }
+
+    private static decimal RequireNonNegative(decimal value, string parameterName)
+    {
+        if (value < 0)
+        {
+            throw new ArgumentOutOfRangeException(parameterName, "The value cannot be negative.");
+        }
+
+        return value;
+    }
+}
