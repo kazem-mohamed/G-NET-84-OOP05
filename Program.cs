@@ -83,6 +83,27 @@ namespace SmartDeliveryManagementSystem;
 // class name.
 #endregion
 
+#region Theory Question 4 - Extension Methods
+// a) What is an Extension Method?
+// An Extension Method adds new functionality to an existing type without modifying its
+// source code or creating a derived type. ShipmentExtensions.GetSummary() and
+// IsDelivered() let any Shipment be called as if those methods were originally part of
+// the Shipment class.
+//
+// b) What keyword must be used in the first parameter of an extension method?
+// The "this" keyword, placed before the first parameter's type, for example
+// "this Shipment shipment" in GetSummary(this Shipment shipment).
+//
+// c) Where must an extension method be declared?
+// Inside a static class, and the extension method itself must also be static, as in
+// "public static class ShipmentExtensions".
+//
+// d) Can an extension method access private members of the class it extends?
+// No. An extension method is an ordinary static method outside the extended class, so
+// it can only use the public (or otherwise accessible) members of that class, such as
+// Shipment.TrackingCode. It has no special access to private fields like _trackingCode.
+#endregion
+
 #endregion
 
 internal static class Program
@@ -196,6 +217,18 @@ internal static class Program
         Console.WriteLine();
         #endregion
 
+        #region Question 8 - Extension Methods
+        DeliveryUtilities.PrintSystemTitle("Extension Methods");
+
+        Console.WriteLine(standardShipment.GetSummary());
+        Console.WriteLine(expressShipment.GetSummary());
+        Console.WriteLine(internationalShipment.GetSummary());
+        Console.WriteLine();
+        Console.WriteLine($"{standardShipment.TrackingCode} Is Delivered : {standardShipment.IsDelivered()}");
+        Console.WriteLine($"{internationalShipment.TrackingCode} Is Delivered : {internationalShipment.IsDelivered()}");
+        Console.WriteLine();
+        #endregion
+
         DeliveryUtilities.PrintSeparator();
         Console.WriteLine("Interface Polymorphism Demonstrated Successfully.");
     }
@@ -214,6 +247,26 @@ public static class DeliveryUtilities
         Console.WriteLine(title);
         PrintSeparator();
         Console.WriteLine();
+    }
+}
+#endregion
+
+#region Question 8 - Extension Methods
+public static class ShipmentExtensions
+{
+    public static string GetSummary(this Shipment shipment)
+    {
+        ArgumentNullException.ThrowIfNull(shipment);
+
+        var shipmentType = shipment.GetType().Name.Replace("Shipment", string.Empty, StringComparison.Ordinal);
+        var trackingStatus = ((ITrackable)shipment).GetTrackingStatus();
+        return $"{shipment.TrackingCode} | {shipmentType} | {shipment.Weight:0.##} KG | {trackingStatus}";
+    }
+
+    public static bool IsDelivered(this Shipment shipment)
+    {
+        ArgumentNullException.ThrowIfNull(shipment);
+        return ((ITrackable)shipment).GetTrackingStatus().Contains("Delivered", StringComparison.OrdinalIgnoreCase);
     }
 }
 #endregion
