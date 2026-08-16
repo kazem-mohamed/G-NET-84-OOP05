@@ -8,6 +8,10 @@ public abstract class Shipment
     private decimal _deliveryFee;
     private DeliveryAddress _destination;
 
+    #region Question 4 - Static Field
+    private static int _totalShipmentsCreated;
+    #endregion
+
     protected Shipment(
         string trackingCode,
         string description,
@@ -20,6 +24,8 @@ public abstract class Shipment
         _weight = RequirePositive(weight, nameof(weight));
         _deliveryFee = RequireNonNegative(deliveryFee, nameof(deliveryFee));
         _destination = destination ?? throw new ArgumentNullException(nameof(destination));
+
+        _totalShipmentsCreated++;
     }
 
     public string TrackingCode

@@ -56,6 +56,33 @@ namespace SmartDeliveryManagementSystem;
 // do not share mutable state.
 #endregion
 
+#region Theory Question 3 - Static Members
+// a) What is a static field, and how is it different from an instance field?
+// A static field, such as Shipment's _totalShipmentsCreated, belongs to the type itself
+// rather than to any single object. There is exactly one copy of it shared by all
+// instances, whereas an instance field like TrackingCode has a separate value for every
+// object created.
+//
+// b) What is a static method? Can a static method directly access instance members?
+// A static method, such as Shipment.GetTotalShipmentsCreated(), belongs to the type and
+// is called without an object instance. It cannot directly access instance members
+// (instance fields, properties, or methods) because it has no "this" reference to an
+// object; it can only work with static members unless an instance is explicitly passed
+// to it.
+//
+// c) What is a static constructor, and when is it executed?
+// A static constructor, such as "static Shipment()", initializes static members for a
+// type. The runtime executes it automatically, at most once per application domain,
+// before the first static member is accessed or the first instance of the type is
+// created. It cannot be called manually and cannot take parameters.
+//
+// d) What is a static class? Can you create an object from a static class?
+// A static class, such as DeliveryUtilities, can contain only static members and cannot
+// be instantiated. It is implicitly sealed and has no accessible constructor, so it is
+// not possible to create an object from it; its members are called directly through the
+// class name.
+#endregion
+
 #endregion
 
 internal static class Program
