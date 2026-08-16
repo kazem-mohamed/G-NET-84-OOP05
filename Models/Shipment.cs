@@ -70,6 +70,10 @@ public abstract class Shipment
 
     public abstract void PrintShipment();
 
+    #region Question 6 - Static Method
+    public static int GetTotalShipmentsCreated() => _totalShipmentsCreated;
+    #endregion
+
     #region Question 1 - Object Copying
     public Shipment CopyShipment() => (Shipment)MemberwiseClone();
     #endregion

@@ -193,6 +193,11 @@ internal static class Program
         Console.WriteLine();
         #endregion
 
+        #region Question 6 - Static Method
+        Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+        Console.WriteLine();
+        #endregion
+
         Console.WriteLine(Separator);
         Console.WriteLine("Interface Polymorphism Demonstrated Successfully.");
     }
