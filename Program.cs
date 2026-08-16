@@ -254,8 +254,16 @@ internal static class Program
         Console.WriteLine();
         #endregion
 
+        #region Question 10 - Partial Method
+        DeliveryUtilities.PrintSystemTitle("Partial Method");
+
+        standardShipment.UpdateTrackingStatus("Delivered");
+        Console.WriteLine();
+        #endregion
+
         DeliveryUtilities.PrintSeparator();
-        Console.WriteLine("Interface Polymorphism Demonstrated Successfully.");
+        Console.WriteLine("Assignment Completed");
+        DeliveryUtilities.PrintSeparator();
     }
 }
 

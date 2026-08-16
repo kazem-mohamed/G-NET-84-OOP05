@@ -96,6 +96,13 @@ public abstract partial class Shipment : ITrackable
     }
     #endregion
 
+    #region Question 10 - Partial Method (Implementation)
+    partial void OnTrackingStatusChanged(string newStatus)
+    {
+        Console.WriteLine($"Tracking status changed to: {newStatus}");
+    }
+    #endregion
+
     private static string RequireText(string value, string parameterName)
     {
         if (string.IsNullOrWhiteSpace(value))
