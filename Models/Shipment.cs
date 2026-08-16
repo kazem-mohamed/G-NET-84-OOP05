@@ -60,6 +60,10 @@ public abstract class Shipment
     public Shipment CopyShipment() => (Shipment)MemberwiseClone();
     #endregion
 
+    #region Question 2 - Shallow Copy
+    public Shipment ShallowCopy() => (Shipment)MemberwiseClone();
+    #endregion
+
     private static string RequireText(string value, string parameterName)
     {
         if (string.IsNullOrWhiteSpace(value))

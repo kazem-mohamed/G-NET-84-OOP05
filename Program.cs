@@ -26,6 +26,36 @@ namespace SmartDeliveryManagementSystem;
 // with identical field values.
 #endregion
 
+#region Theory Question 2 - Shallow Copy vs Deep Copy
+// a) What is a Shallow Copy?
+// A Shallow Copy creates a new object and copies the values of its fields as-is.
+// Value-type fields are duplicated, but reference-type fields are copied as references,
+// so the new object and the original end up pointing to the same nested objects.
+// Shipment.ShallowCopy() uses MemberwiseClone() to perform this kind of copy.
+//
+// b) What is a Deep Copy?
+// A Deep Copy creates a new object and also creates new copies of every reference-type
+// member it contains, recursively, so the copy does not share any nested object with
+// the original. Shipment.DeepCopy() clones the shipment and additionally constructs a
+// brand-new DeliveryAddress for the copy.
+//
+// c) What happens to reference-type members when a Shallow Copy is created?
+// They are not duplicated. Only the reference is copied, so both the original and the
+// shallow copy point to the same DeliveryAddress instance. Mutating the address through
+// either shipment affects both.
+//
+// d) What happens to reference-type members when a Deep Copy is created?
+// New, independent instances are created for the reference-type members. DeepCopy()
+// builds a new DeliveryAddress with the same values, so the copy owns its own address
+// object and changes to one shipment's address do not affect the other.
+//
+// e) Give one situation where Deep Copy would be safer than Shallow Copy.
+// When a copy needs to be modified independently of the original, such as rerouting a
+// DeliveryAddress for the copied shipment without accidentally changing the original
+// shipment's destination, a Deep Copy is safer because it guarantees the two shipments
+// do not share mutable state.
+#endregion
+
 #endregion
 
 internal static class Program
@@ -98,6 +128,25 @@ internal static class Program
         Console.WriteLine($"Copied Shipment (CopyShipment) : {copiedShipment.TrackingCode}");
         Console.WriteLine($"Same Object : {ReferenceEquals(standardShipment, copiedShipment)}");
         Console.WriteLine();
+        #endregion
+
+        #region Question 2 - Shallow Copy
+        PrintSectionHeader("Shallow Copy");
+
+        var shallowCopy = standardShipment.ShallowCopy();
+        Console.WriteLine($"Original Shipment Address : {standardShipment.Destination.City}");
+        Console.WriteLine($"Copied Shipment Address   : {shallowCopy.Destination.City}");
+        Console.WriteLine();
+        Console.WriteLine("Changing copied shipment address...");
+        Console.WriteLine();
+        shallowCopy.Destination.City = "Giza";
+        Console.WriteLine($"Original Shipment Address : {standardShipment.Destination.City}");
+        Console.WriteLine($"Copied Shipment Address   : {shallowCopy.Destination.City}");
+        Console.WriteLine();
+        Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(standardShipment.Destination, shallowCopy.Destination)}");
+        Console.WriteLine();
+
+        standardShipment.Destination.City = "Cairo";
         #endregion
 
         Console.WriteLine(Separator);
