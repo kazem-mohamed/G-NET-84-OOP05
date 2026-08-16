@@ -64,6 +64,15 @@ public abstract class Shipment
     public Shipment ShallowCopy() => (Shipment)MemberwiseClone();
     #endregion
 
+    #region Question 3 - Deep Copy
+    public Shipment DeepCopy()
+    {
+        var copy = (Shipment)MemberwiseClone();
+        copy.Destination = new DeliveryAddress(Destination.Street, Destination.City, Destination.Country);
+        return copy;
+    }
+    #endregion
+
     private static string RequireText(string value, string parameterName)
     {
         if (string.IsNullOrWhiteSpace(value))

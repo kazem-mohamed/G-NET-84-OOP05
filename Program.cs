@@ -149,6 +149,23 @@ internal static class Program
         standardShipment.Destination.City = "Cairo";
         #endregion
 
+        #region Question 3 - Deep Copy
+        PrintSectionHeader("Deep Copy");
+
+        var deepCopy = standardShipment.DeepCopy();
+        Console.WriteLine($"Original Shipment Address : {standardShipment.Destination.City}");
+        Console.WriteLine($"Copied Shipment Address   : {deepCopy.Destination.City}");
+        Console.WriteLine();
+        Console.WriteLine("Changing copied shipment address...");
+        Console.WriteLine();
+        deepCopy.Destination.City = "Giza";
+        Console.WriteLine($"Original Shipment Address : {standardShipment.Destination.City}");
+        Console.WriteLine($"Copied Shipment Address   : {deepCopy.Destination.City}");
+        Console.WriteLine();
+        Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(standardShipment.Destination, deepCopy.Destination)}");
+        Console.WriteLine();
+        #endregion
+
         Console.WriteLine(Separator);
         Console.WriteLine("Interface Polymorphism Demonstrated Successfully.");
     }
