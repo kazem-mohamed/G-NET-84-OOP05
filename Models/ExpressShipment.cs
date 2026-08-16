@@ -2,7 +2,7 @@ using SmartDeliveryManagementSystem.Contracts;
 
 namespace SmartDeliveryManagementSystem.Models;
 
-public sealed class ExpressShipment : Shipment, ITrackable, IInsurable
+public sealed class ExpressShipment : Shipment, IInsurable
 {
     public ExpressShipment(
         string trackingCode,
@@ -11,7 +11,7 @@ public sealed class ExpressShipment : Shipment, ITrackable, IInsurable
         decimal deliveryFee,
         DeliveryAddress destination,
         decimal extraFee)
-        : base(trackingCode, description, weight, deliveryFee, destination)
+        : base(trackingCode, description, weight, deliveryFee, destination, trackingStatus: "Out For Delivery")
     {
         if (extraFee < 0)
         {
@@ -24,8 +24,6 @@ public sealed class ExpressShipment : Shipment, ITrackable, IInsurable
     public decimal ExtraFee { get; }
 
     public override decimal EstimatedCost => DeliveryFee + ExtraFee;
-
-    public string GetTrackingStatus() => $"Shipment {TrackingCode} is Out for Delivery.";
 
     public decimal CalculateInsurance() => EstimatedCost * 0.08m;
 

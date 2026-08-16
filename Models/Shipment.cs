@@ -1,6 +1,9 @@
+using SmartDeliveryManagementSystem.Contracts;
+
 namespace SmartDeliveryManagementSystem.Models;
 
-public abstract class Shipment
+#region Question 9 - Partial Shipment Class
+public abstract partial class Shipment : ITrackable
 {
     private string _trackingCode;
     private string _description;
@@ -25,13 +28,15 @@ public abstract class Shipment
         string description,
         decimal weight,
         decimal deliveryFee,
-        DeliveryAddress destination)
+        DeliveryAddress destination,
+        string trackingStatus)
     {
         _trackingCode = RequireText(trackingCode, nameof(trackingCode));
         _description = RequireText(description, nameof(description));
         _weight = RequirePositive(weight, nameof(weight));
         _deliveryFee = RequireNonNegative(deliveryFee, nameof(deliveryFee));
         _destination = destination ?? throw new ArgumentNullException(nameof(destination));
+        TrackingStatus = RequireText(trackingStatus, nameof(trackingStatus));
 
         _totalShipmentsCreated++;
     }
@@ -121,3 +126,4 @@ public abstract class Shipment
         return value;
     }
 }
+#endregion

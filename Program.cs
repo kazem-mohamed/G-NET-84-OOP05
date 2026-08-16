@@ -104,6 +104,31 @@ namespace SmartDeliveryManagementSystem;
 // Shipment.TrackingCode. It has no special access to private fields like _trackingCode.
 #endregion
 
+#region Theory Question 5 - Partial Classes and Partial Methods
+// a) What is a Partial Class?
+// A Partial Class lets a single class definition be split across multiple files using
+// the "partial" keyword on every part. The compiler combines all the parts into one
+// type at compile time. Shipment is split into Shipment.cs and Shipment.Tracking.cs.
+//
+// b) Why would a developer split one class into multiple files?
+// To keep each file focused on one responsibility and easier to navigate, especially as
+// a class grows. Shipment.cs holds the core shipment members, while
+// Shipment.Tracking.cs isolates tracking-related members, which makes both files
+// smaller and simpler to maintain without changing how the class behaves.
+//
+// c) What is a Partial Method?
+// A Partial Method, such as "partial void OnTrackingStatusChanged(string newStatus)",
+// is declared in one part of a partial class with no body and optionally implemented in
+// another part. It lets one file define an extension point that another file may or may
+// not implement.
+//
+// d) What happens if a declared partial method has no implementation?
+// If a partial method is declared but never implemented anywhere in the partial type,
+// the compiler removes both the declaration and every call to it from the compiled
+// code, so it has no runtime cost. This is only possible because partial methods must
+// return void and cannot have out parameters.
+#endregion
+
 #endregion
 
 internal static class Program
@@ -259,14 +284,13 @@ public static class ShipmentExtensions
         ArgumentNullException.ThrowIfNull(shipment);
 
         var shipmentType = shipment.GetType().Name.Replace("Shipment", string.Empty, StringComparison.Ordinal);
-        var trackingStatus = ((ITrackable)shipment).GetTrackingStatus();
-        return $"{shipment.TrackingCode} | {shipmentType} | {shipment.Weight:0.##} KG | {trackingStatus}";
+        return $"{shipment.TrackingCode} | {shipmentType} | {shipment.Weight:0.##} KG | {shipment.TrackingStatus}";
     }
 
     public static bool IsDelivered(this Shipment shipment)
     {
         ArgumentNullException.ThrowIfNull(shipment);
-        return ((ITrackable)shipment).GetTrackingStatus().Contains("Delivered", StringComparison.OrdinalIgnoreCase);
+        return string.Equals(shipment.TrackingStatus, "Delivered", StringComparison.Ordinal);
     }
 }
 #endregion
