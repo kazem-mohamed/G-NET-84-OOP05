@@ -87,8 +87,6 @@ namespace SmartDeliveryManagementSystem;
 
 internal static class Program
 {
-    private const string Separator = "==========================================";
-
     private static void Main()
     {
         var standardShipment = new StandardShipment(
@@ -122,18 +120,18 @@ internal static class Program
         IInsurable[] insurableShipments = [standardShipment, expressShipment, internationalShipment];
         var deliveryReport = new DeliveryReport();
 
-        PrintSectionHeader("Delivery Center");
+        DeliveryUtilities.PrintSystemTitle("Delivery Center");
         deliveryCenter.PrintShipmentDetails();
 
         Console.WriteLine();
-        PrintSectionHeader("Tracking Status");
+        DeliveryUtilities.PrintSystemTitle("Tracking Status");
         foreach (var shipment in trackableShipments)
         {
             deliveryReport.PrintShipment(shipment);
         }
 
         Console.WriteLine();
-        PrintSectionHeader("Insurance");
+        DeliveryUtilities.PrintSystemTitle("Insurance");
         foreach (var shipment in insurableShipments)
         {
             deliveryReport.PrintInsurance(shipment);
@@ -142,7 +140,7 @@ internal static class Program
         Console.WriteLine();
 
         #region Question 1 - Object Copying
-        PrintSectionHeader("Object Copying");
+        DeliveryUtilities.PrintSystemTitle("Object Copying");
 
         var assignedShipment = standardShipment;
         Console.WriteLine($"Original Shipment  : {standardShipment.TrackingCode}");
@@ -158,7 +156,7 @@ internal static class Program
         #endregion
 
         #region Question 2 - Shallow Copy
-        PrintSectionHeader("Shallow Copy");
+        DeliveryUtilities.PrintSystemTitle("Shallow Copy");
 
         var shallowCopy = standardShipment.ShallowCopy();
         Console.WriteLine($"Original Shipment Address : {standardShipment.Destination.City}");
@@ -177,7 +175,7 @@ internal static class Program
         #endregion
 
         #region Question 3 - Deep Copy
-        PrintSectionHeader("Deep Copy");
+        DeliveryUtilities.PrintSystemTitle("Deep Copy");
 
         var deepCopy = standardShipment.DeepCopy();
         Console.WriteLine($"Original Shipment Address : {standardShipment.Destination.City}");
@@ -198,15 +196,24 @@ internal static class Program
         Console.WriteLine();
         #endregion
 
-        Console.WriteLine(Separator);
+        DeliveryUtilities.PrintSeparator();
         Console.WriteLine("Interface Polymorphism Demonstrated Successfully.");
     }
+}
 
-    private static void PrintSectionHeader(string title)
+#region Question 7 - Static Class
+public static class DeliveryUtilities
+{
+    private const string Separator = "==========================================";
+
+    public static void PrintSeparator() => Console.WriteLine(Separator);
+
+    public static void PrintSystemTitle(string title)
     {
-        Console.WriteLine(Separator);
+        PrintSeparator();
         Console.WriteLine(title);
-        Console.WriteLine(Separator);
+        PrintSeparator();
         Console.WriteLine();
     }
 }
+#endregion
