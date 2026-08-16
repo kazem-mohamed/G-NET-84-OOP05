@@ -56,6 +56,10 @@ public abstract class Shipment
 
     public abstract void PrintShipment();
 
+    #region Question 1 - Object Copying
+    public Shipment CopyShipment() => (Shipment)MemberwiseClone();
+    #endregion
+
     private static string RequireText(string value, string parameterName)
     {
         if (string.IsNullOrWhiteSpace(value))
